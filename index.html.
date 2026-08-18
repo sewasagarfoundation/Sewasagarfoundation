@@ -1,0 +1,2045 @@
+Check out my Code Studio Project: *index.html*
+
+📄 *HTML:*
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sewa Sagar Foundation | सेवा ही संकल्प</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f6f9fc;
+    color:#18222c;
+    overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:9999;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(15px);
+    box-shadow:0 4px 25px rgba(0,0,0,.08);
+}
+
+.navbar{
+    max-width:1250px;
+    height:78px;
+    margin:auto;
+    padding:0 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+/* LOGO */
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.logo{
+    width:50px;
+    height:50px;
+    flex-shrink:0;
+}
+
+.logo svg{
+    width:100%;
+    height:100%;
+}
+
+.brand-text h2{
+    color:#d62839;
+    font-size:19px;
+    letter-spacing:.3px;
+}
+
+.brand-text span{
+    font-size:9px;
+    color:#68737d;
+    letter-spacing:2px;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    gap:27px;
+}
+
+nav a{
+    color:#28323b;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#e63946;
+}
+
+.nav-contact{
+    padding:11px 20px;
+    color:white!important;
+    background:linear-gradient(135deg,#e63946,#ff6570);
+    border-radius:25px;
+}
+
+.menu{
+    display:none;
+    font-size:29px;
+    cursor:pointer;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+    padding:145px 22px 90px;
+    position:relative;
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle at 8% 20%,rgba(230,57,70,.14),transparent 28%),
+    radial-gradient(circle at 92% 70%,rgba(25,118,210,.14),transparent 30%),
+    linear-gradient(135deg,#fff,#eef7ff);
+}
+
+.hero:before{
+    content:"";
+    width:280px;
+    height:280px;
+    position:absolute;
+    right:-100px;
+    top:100px;
+    border-radius:50%;
+    background:rgba(230,57,70,.07);
+}
+
+.hero-container{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:55px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+}
+
+.badge{
+    display:inline-block;
+    padding:10px 18px;
+    background:#ffe9ec;
+    color:#d62839;
+    border-radius:30px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:clamp(45px,6vw,75px);
+    line-height:1.02;
+    margin-bottom:22px;
+}
+
+.hero h1 span{
+    color:#e63946;
+}
+
+.hero-text{
+    max-width:680px;
+    color:#5e6a74;
+    font-size:18px;
+    line-height:1.8;
+}
+
+.buttons{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:14px 24px;
+    border-radius:30px;
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.primary{
+    color:#fff;
+    background:linear-gradient(135deg,#e63946,#ff6570);
+    box-shadow:0 10px 25px rgba(230,57,70,.28);
+}
+
+.outline{
+    color:#e63946;
+    background:#fff;
+    border:2px solid #e63946;
+}
+
+/* HERO CARD */
+
+.hero-card{
+    background:rgba(255,255,255,.92);
+    padding:38px;
+    border-radius:35px;
+    text-align:center;
+    box-shadow:0 25px 70px rgba(0,0,0,.12);
+}
+
+.hero-logo{
+    width:145px;
+    height:145px;
+    margin:auto;
+}
+
+.hero-logo svg{
+    width:100%;
+    height:100%;
+}
+
+.hero-card h2{
+    margin-top:18px;
+    color:#d62839;
+    font-size:27px;
+}
+
+.hero-card p{
+    color:#68737d;
+    line-height:1.7;
+    margin-top:10px;
+}
+
+.tag{
+    display:inline-block;
+    margin-top:18px;
+    padding:9px 15px;
+    border-radius:20px;
+    background:#fff0f0;
+    color:#d62839;
+    font-weight:bold;
+}
+
+/* ================= STATS ================= */
+
+.stats{
+    max-width:1100px;
+    margin:-45px auto 0;
+    padding:0 20px;
+    position:relative;
+    z-index:10;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.stat{
+    background:#fff;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 12px 35px rgba(0,0,0,.08);
+}
+
+.stat-icon{
+    font-size:30px;
+}
+
+.stat h2{
+    color:#e63946;
+    margin:7px 0;
+}
+
+.stat p{
+    color:#68737d;
+}
+
+/* ================= SECTIONS ================= */
+
+section{
+    padding:95px 22px;
+}
+
+.section-title{
+    text-align:center;
+    max-width:720px;
+    margin:0 auto 50px;
+}
+
+.section-title h2{
+    font-size:40px;
+    margin-bottom:12px;
+}
+
+.section-title h2 span{
+    color:#e63946;
+}
+
+.section-title p{
+    color:#68737d;
+    line-height:1.7;
+}
+
+/* ================= ABOUT ================= */
+
+.about{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.about-box{
+    background:#fff;
+    padding:38px;
+    border-radius:28px;
+    box-shadow:0 10px 35px rgba(0,0,0,.07);
+}
+
+.about-box h3{
+    color:#e63946;
+    font-size:27px;
+    margin-bottom:15px;
+}
+
+.about-box p{
+    color:#606c76;
+    line-height:1.8;
+}
+
+.admin{
+    background:linear-gradient(135deg,#d62839,#ef5350);
+    color:#fff;
+    padding:38px;
+    border-radius:28px;
+    text-align:center;
+    box-shadow:0 18px 40px rgba(214,40,57,.25);
+}
+
+.admin-avatar{
+    width:100px;
+    height:100px;
+    margin:auto;
+    border-radius:50%;
+    background:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:45px;
+}
+
+.admin h3{
+    font-size:26px;
+    margin-top:18px;
+}
+
+.admin p{
+    margin-top:7px;
+    opacity:.9;
+}
+
+/* ================= SERVICES ================= */
+
+.services{
+    background:#eef7ff;
+}
+
+.cards{
+    max-width:1150px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.card{
+    background:#fff;
+    padding:30px;
+    border-radius:24px;
+    box-shadow:0 9px 28px rgba(0,0,0,.06);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 18px 40px rgba(0,0,0,.1);
+}
+
+.icon{
+    width:62px;
+    height:62px;
+    border-radius:18px;
+    background:#fff0f0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    margin-bottom:18px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#68737d;
+    line-height:1.65;
+}
+
+/* ================= CANCER ================= */
+
+.cancer{
+    max-width:1150px;
+    margin:auto;
+    padding:55px;
+    border-radius:32px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:45px;
+    align-items:center;
+    background:linear-gradient(135deg,#fff1f1,#fff);
+    box-shadow:0 15px 45px rgba(0,0,0,.07);
+}
+
+.cancer h2{
+    font-size:40px;
+    margin:15px 0;
+}
+
+.cancer h2 span{
+    color:#e63946;
+}
+
+.cancer p{
+    color:#606c76;
+    line-height:1.8;
+}
+
+.cancer-list{
+    list-style:none;
+}
+
+.cancer-list li{
+    background:#fff;
+    padding:17px;
+    margin:10px 0;
+    border-radius:14px;
+    box-shadow:0 6px 20px rgba(0,0,0,.05);
+}
+
+.cancer-list li:before{
+    content:"✓";
+    color:#e63946;
+    font-weight:bold;
+    margin-right:10px;
+}
+
+/* ================= DISCOUNT ================= */
+
+.discount{
+    max-width:900px;
+    margin:auto;
+    padding:60px 30px;
+    border-radius:35px;
+    text-align:center;
+    color:#fff;
+    background:linear-gradient(135deg,#0d47a1,#1976d2);
+    box-shadow:0 20px 50px rgba(13,71,161,.25);
+}
+
+.discount-number{
+    font-size:80px;
+    font-weight:900;
+}
+
+.discount h2{
+    font-size:34px;
+    margin-bottom:12px;
+}
+
+.discount p{
+    max-width:650px;
+    margin:auto;
+    line-height:1.7;
+    opacity:.9;
+}
+
+/* ================= CONTACT ================= */
+
+.contact{
+    background:#151d24;
+    color:#fff;
+}
+
+.contact-container{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+}
+
+.contact h2{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.contact-intro{
+    color:#b9c3ca;
+    line-height:1.8;
+}
+
+/* PHONE CARDS */
+
+.phone-list{
+    margin-top:25px;
+}
+
+.phone{
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.08);
+    padding:16px;
+    border-radius:16px;
+    margin:12px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.phone-number{
+    font-weight:bold;
+}
+
+.phone-actions{
+    display:flex;
+    gap:8px;
+}
+
+.action{
+    width:42px;
+    height:42px;
+    border:0;
+    border-radius:50%;
+    color:#fff;
+    cursor:pointer;
+    font-size:17px;
+    transition:.2s;
+}
+
+.action:hover{
+    transform:scale(1.1);
+}
+
+.call{
+    background:#1976d2;
+}
+
+.whatsapp{
+    background:#25d366;
+}
+
+/* INSTAGRAM */
+
+.social{
+    margin-top:25px;
+}
+
+.instagram{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding:13px 20px;
+    border-radius:25px;
+    color:#fff;
+    text-decoration:none;
+    font-weight:bold;
+
+    background:
+    linear-gradient(135deg,
+    #833ab4,
+    #fd1d1d,
+    #fcb045);
+
+    box-shadow:0 8px 25px rgba(253,29,29,.25);
+}
+
+/* CONTACT FORM */
+
+.form{
+    background:#fff;
+    color:#222;
+    padding:30px;
+    border-radius:25px;
+}
+
+.form h3{
+    margin-bottom:18px;
+    font-size:23px;
+}
+
+.form input,
+.form textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:11px;
+    margin-bottom:13px;
+    outline:none;
+    font-size:15px;
+}
+
+.form textarea{
+    height:120px;
+    resize:none;
+}
+
+.form button{
+    width:100%;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#0d1318;
+    color:#9ca7af;
+    text-align:center;
+    padding:28px 15px;
+}
+
+footer strong{
+    color:#fff;
+}
+
+.footer-admin{
+    margin-top:8px;
+    font-size:13px;
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:25px;
+    transform:translate(-50%,120px);
+    background:#17202a;
+    color:#fff;
+    padding:14px 22px;
+    border-radius:30px;
+    z-index:99999;
+    opacity:0;
+    transition:.4s;
+}
+
+.toast.show{
+    transform:translate(-50%,0);
+    opacity:1;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:850px){
+
+    nav{
+        display:none;
+        position:absolute;
+        top:78px;
+        left:0;
+        width:100%;
+        padding:20px;
+        background:#fff;
+        flex-direction:column;
+        align-items:flex-start;
+        box-shadow:0 15px 25px rgba(0,0,0,.08);
+    }
+
+    nav.active{
+        display:flex;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .hero-container,
+    .about,
+    .cancer,
+    .contact-container{
+        grid-template-columns:1fr;
+    }
+
+    .cards{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+        margin-top:20px;
+    }
+}
+
+@media(max-width:550px){
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        padding-top:125px;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .hero-card{
+        padding:28px 18px;
+    }
+
+    .cancer{
+        padding:30px 22px;
+    }
+
+    .cancer h2,
+    .contact h2{
+        font-size:32px;
+    }
+
+    .phone{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .phone-actions{
+        width:100%;
+    }
+
+    .action{
+        width:48px;
+        height:48px;
+    }
+
+    .discount-number{
+        font-size:60px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header>
+
+<div class="navbar">
+
+    <div class="brand">
+
+        <div class="logo">
+
+            <!-- FOUNDATION LOGO -->
+            <svg viewBox="0 0 100 100">
+
+                <defs>
+                    <linearGradient id="logoGradient"
+                    x1="0" y1="0" x2="1" y2="1">
+
+                        <stop offset="0%"
+                        stop-color="#e63946"/>
+
+                        <stop offset="100%"
+                        stop-color="#ff7b54"/>
+
+                    </linearGradient>
+                </defs>
+
+                <circle
+                cx="50"
+                cy="50"
+                r="47"
+                fill="white"
+                stroke="#e63946"
+                stroke-width="4"/>
+
+                <!-- HEART -->
+                <path
+                d="M50 73
+                   C42 65 25 54 25 40
+                   C25 29 38 24 45 34
+                   L50 40
+                   L55 34
+                   C62 24 75 29 75 40
+                   C75 54 58 65 50 73Z"
+                fill="url(#logoGradient)"/>
+
+                <!-- MEDICAL CROSS -->
+                <rect
+                x="44"
+                y="43"
+                width="12"
+                height="25"
+                rx="2"
+                fill="white"/>
+
+                <rect
+                x="37"
+                y="50"
+                width="26"
+                height="12"
+                rx="2"
+                fill="white"/>
+
+            </svg>
+
+        </div>
+
+        <div class="brand-text">
+
+            <h2>SEWA SAGAR</h2>
+            <span>FOUNDATION</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+
+    <nav id="nav">
+
+        <a href="#home">Home</a>
+
+        <a href="#about">About</a>
+
+        <a href="#services">Services</a>
+
+        <a href="#cancer">Cancer Care</a>
+
+        <a href="#contact"
+        class="nav-contact">
+        Contact
+        </a>
+
+    </nav>
+
+</div>
+
+</header>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero" id="home">
+
+<div class="hero-container">
+
+    <div>
+
+        <span class="badge">
+            ❤️ मानव सेवा • चिकित्सा सहायता
+        </span>
+
+        <h1>
+            सेवा ही हमारा
+            <span>संकल्प</span>
+        </h1>
+
+        <p class="hero-text">
+
+            Sewa Sagar Foundation गरीब एवं जरूरतमंद लोगों
+            को चिकित्सा सहायता उपलब्ध कराने के लिए समर्पित है।
+            हमारा प्रयास है कि आर्थिक परेशानी किसी जरूरतमंद
+            मरीज के इलाज में बाधा न बने।
+
+        </p>
+
+
+        <div class="buttons">
+
+            <a
+            href="#services"
+            class="btn primary">
+            🩺 हमारी सेवाएँ
+            </a>
+
+
+            <a
+            href="#contact"
+            class="btn outline">
+            📞 सहायता के लिए संपर्क
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- HERO LOGO CARD -->
+
+    <div class="hero-card">
+
+        <div class="hero-logo">
+
+            <svg viewBox="0 0 100 100">
+
+                <circle
+                cx="50"
+                cy="50"
+                r="47"
+                fill="#fff"
+                stroke="#e63946"
+                stroke-width="3"/>
+
+                <path
+                d="M50 73
+                   C42 65 25 54 25 40
+                   C25 29 38 24 45 34
+                   L50 40
+                   L55 34
+                   C62 24 75 29 75 40
+                   C75 54 58 65 50 73Z"
+                fill="#e63946"/>
+
+                <rect
+                x="44"
+                y="43"
+                width="12"
+                height="25"
+                rx="2"
+                fill="white"/>
+
+                <rect
+                x="37"
+                y="50"
+                width="26"
+                height="12"
+                rx="2"
+                fill="white"/>
+
+            </svg>
+
+        </div>
+
+
+        <h2>Sewa Sagar Foundation</h2>
+
+        <p>
+            जरूरतमंद लोगों तक चिकित्सा सहायता
+            पहुँचाने की दिशा में एक सेवा प्रयास।
+        </p>
+
+        <span class="tag">
+            🎗️ Cancer Patient Support
+        </span>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     STATS
+========================================================= -->
+
+<div class="stats">
+
+    <div class="stat">
+
+        <div class="stat-icon">🏥</div>
+
+        <h2>Free</h2>
+
+        <p>
+            जरूरतमंदों के लिए चिकित्सा सहायता
+        </p>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-icon">🔬</div>
+
+        <h2>50%</h2>
+
+        <p>
+            Pathology Discount
+        </p>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-icon">❤️</div>
+
+        <h2>Humanity</h2>
+
+        <p>
+            मानव सेवा हमारा संकल्प
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     ABOUT
+========================================================= -->
+
+<section id="about">
+
+<div class="section-title">
+
+    <h2>
+        हमारे <span>बारे में</span>
+    </h2>
+
+    <p>
+        सेवा, सहयोग और मानवता हमारे Foundation
+        के प्रमुख उद्देश्य हैं।
+    </p>
+
+</div>
+
+
+<div class="about">
+
+    <div class="about-box">
+
+        <h3>Sewa Sagar Foundation</h3>
+
+        <p>
+
+            Sewa Sagar Foundation गरीब एवं जरूरतमंद
+            लोगों को चिकित्सा सहायता दिलाने के उद्देश्य
+            से कार्य करता है।
+
+        </p>
+
+        <br>
+
+        <p>
+
+            Foundation विशेष रूप से गंभीर बीमारियों से
+            जूझ रहे जरूरतमंद मरीजों की सहायता करने
+            का प्रयास करता है।
+
+        </p>
+
+        <br>
+
+        <p>
+
+            हमारा लक्ष्य है कि आर्थिक स्थिति किसी
+            जरूरतमंद व्यक्ति को आवश्यक चिकित्सा
+            सहायता प्राप्त करने से न रोके।
+
+        </p>
+
+    </div>
+
+
+    <div class="admin">
+
+        <div class="admin-avatar">
+            👨‍⚕️
+        </div>
+
+        <h3>
+            Dr. Sudhir Rathour
+        </h3>
+
+        <p>
+            Administrator
+        </p>
+
+        <br>
+
+        <p>
+            “मानव सेवा से बड़ा कोई धर्म नहीं।”
+        </p>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     SERVICES
+========================================================= -->
+
+<section class="services" id="services">
+
+<div class="section-title">
+
+    <h2>
+        हमारी <span>सेवाएँ</span>
+    </h2>
+
+    <p>
+        जरूरतमंद मरीजों तक चिकित्सा सहायता
+        पहुँचाने के लिए Foundation के प्रमुख सेवा प्रयास।
+    </p>
+
+</div>
+
+
+<div class="cards">
+
+    <div class="card">
+
+        <div class="icon">🏥</div>
+
+        <h3>
+            Free Medical Treatment
+        </h3>
+
+        <p>
+            पात्र एवं जरूरतमंद गरीब मरीजों को
+            चिकित्सा उपचार प्राप्त करने में सहायता।
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="icon">🎗️</div>
+
+        <h3>
+            Cancer Patient Support
+        </h3>
+
+        <p>
+            कैंसर जैसी गंभीर बीमारी से जूझ रहे
+            जरूरतमंद मरीजों के लिए विशेष सहायता।
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="icon">🔬</div>
+
+        <h3>
+            Pathology Support
+        </h3>
+
+        <p>
+            जरूरतमंद मरीजों के लिए pathology
+            जांच में 50% discount की सुविधा।
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="icon">💊</div>
+
+        <h3>
+            Medical Assistance
+        </h3>
+
+        <p>
+            चिकित्सा संबंधी सहायता एवं आवश्यक
+            मार्गदर्शन उपलब्ध कराने का प्रयास।
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="icon">🤝</div>
+
+        <h3>
+            Patient Support
+        </h3>
+
+        <p>
+            मरीजों एवं उनके परिवारों को आवश्यक
+            सहायता और जानकारी उपलब्ध कराने का प्रयास।
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="icon">❤️</div>
+
+        <h3>
+            Humanity First
+        </h3>
+
+        <p>
+            हमारा उद्देश्य मानवता की सेवा और
+            जरूरतमंद लोगों की मदद करना है।
+        </p>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     CANCER
+========================================================= -->
+
+<section id="cancer">
+
+<div class="cancer">
+
+    <div>
+
+        <span class="badge">
+            🎗️ Special Support
+        </span>
+
+        <h2>
+
+            Cancer Patients के लिए
+            <span>विशेष सहायता</span>
+
+        </h2>
+
+        <p>
+
+            कैंसर जैसी गंभीर बीमारी के इलाज में
+            आर्थिक कठिनाइयाँ बड़ी चुनौती हो सकती हैं।
+            Sewa Sagar Foundation जरूरतमंद मरीजों को
+            उपलब्ध संसाधनों के अनुसार चिकित्सा सहायता
+            दिलाने का प्रयास करता है।
+
+        </p>
+
+    </div>
+
+
+    <ul class="cancer-list">
+
+        <li>
+            जरूरतमंद मरीजों को चिकित्सा सहायता
+        </li>
+
+        <li>
+            इलाज के लिए आवश्यक मार्गदर्शन
+        </li>
+
+        <li>
+            Pathology जांच में 50% Discount
+        </li>
+
+        <li>
+            मरीज एवं परिवार के लिए सहायता
+        </li>
+
+    </ul>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     PATHOLOGY DISCOUNT
+========================================================= -->
+
+<section>
+
+<div class="discount">
+
+    <div class="discount-number">
+        50%
+    </div>
+
+    <h2>
+        Pathology Discount
+    </h2>
+
+    <p>
+        जरूरतमंद मरीजों के लिए pathology
+        जांच में 50% discount की सुविधा।
+    </p>
+
+    <br>
+
+    <a
+    href="#contact"
+    class="btn outline">
+    📞 अधिक जानकारी
+    </a>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     CONTACT
+========================================================= -->
+
+<section class="contact" id="contact">
+
+<div class="contact-container">
+
+    <div>
+
+        <h2>
+            हमसे संपर्क करें
+        </h2>
+
+        <p class="contact-intro">
+
+            यदि आप या आपके परिवार में कोई जरूरतमंद
+            मरीज चिकित्सा सहायता चाहता है, तो
+            Foundation से सीधे संपर्क करें।
+
+        </p>
+
+
+        <div class="phone-list">
+
+
+            <!-- NUMBER 1 -->
+
+            <div class="phone">
+
+                <span class="phone-number">
+                    📞 9670071458
+                </span>
+
+                <div class="phone-actions">
+
+                    <button
+                    class="action call"
+                    onclick="callNumber('9670071458')"
+                    title="Direct Call">
+                    📞
+                    </button>
+
+                    <button
+                    class="action whatsapp"
+                    onclick="openWhatsApp('9670071458')"
+                    title="WhatsApp">
+                    💬
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- NUMBER 2 -->
+
+            <div class="phone">
+
+                <span class="phone-number">
+                    📞 9670071428
+                </span>
+
+                <div class="phone-actions">
+
+                    <button
+                    class="action call"
+                    onclick="callNumber('9670071428')"
+                    title="Direct Call">
+                    📞
+                    </button>
+
+                    <button
+                    class="action whatsapp"
+                    onclick="openWhatsApp('9670071428')"
+                    title="WhatsApp">
+                    💬
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- NUMBER 3 -->
+
+            <div class="phone">
+
+                <span class="phone-number">
+                    📞 9670071492
+                </span>
+
+                <div class="phone-actions">
+
+                    <button
+                    class="action call"
+                    onclick="callNumber('9670071492')"
+                    title="Direct Call">
+                    📞
+                    </button>
+
+                    <button
+                    class="action whatsapp"
+                    onclick="openWhatsApp('9670071492')"
+                    title="WhatsApp">
+                    💬
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- INSTAGRAM -->
+
+        <div class="social">
+
+            <a
+            class="instagram"
+            href="https://www.instagram.com/sewasagarfoundation/"
+            target="_blank"
+            rel="noopener">
+
+                📷
+                Instagram
+                @sewasagarfoundation
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- REQUEST FORM -->
+
+    <div class="form">
+
+        <h3>
+            🩺 सहायता के लिए Request
+        </h3>
+
+
+        <input
+        type="text"
+        id="name"
+        placeholder="आपका नाम">
+
+
+        <input
+        type="tel"
+        id="userPhone"
+        placeholder="मोबाइल नंबर">
+
+
+        <textarea
+        id="message"
+        placeholder="आप किस प्रकार की सहायता चाहते हैं?"></textarea>
+
+
+        <button
+        class="btn primary"
+        onclick="sendRequest()">
+
+            📩 Send Request
+
+        </button>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <p>
+
+        © 2026
+        <strong>Sewa Sagar Foundation</strong>
+        — सेवा ही हमारा संकल्प
+
+    </p>
+
+    <p class="footer-admin">
+
+        Admin: Dr. Sudhir Rathour
+
+    </p>
+
+</footer>
+
+
+<!-- TOAST -->
+
+<div
+class="toast"
+id="toast">
+</div>
+
+
+<script>
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+function toggleMenu(){
+
+    document
+    .getElementById("nav")
+    .classList.toggle("active");
+
+}
+
+
+/* =========================================================
+   DIRECT CALL
+========================================================= */
+
+function callNumber(number){
+
+    window.location.href =
+    "tel:" + number;
+
+}
+
+
+/* =========================================================
+   WHATSAPP
+========================================================= */
+
+function openWhatsApp(number){
+
+    const message =
+    "Namaste Sewa Sagar Foundation, mujhe medical assistance ke sambandh mein jankari chahiye.";
+
+    const url =
+    "https://wa.me/91" +
+    number +
+    "?text=" +
+    encodeURIComponent(message);
+
+    window.open(url,"_blank");
+
+}
+
+
+/* =========================================================
+   REQUEST FORM
+========================================================= */
+
+function sendRequest(){
+
+    const name =
+    document.getElementById("name")
+    .value.trim();
+
+    const phone =
+    document.getElementById("userPhone")
+    .value.trim();
+
+    const message =
+    document.getElementById("message")
+    .value.trim();
+
+
+    if(name === "" ||
+       phone === "" ||
+       message === ""){
+
+        showToast(
+            "कृपया सभी जानकारी भरें।"
+        );
+
+        return;
+    }
+
+
+    const cleanPhone =
+    phone.replace(/\D/g,"");
+
+
+    if(cleanPhone.length < 10){
+
+        showToast(
+            "कृपया सही मोबाइल नंबर डालें।"
+        );
+
+        return;
+    }
+
+
+    const text =
+    "🩺 SEWA SAGAR FOUNDATION MEDICAL ASSISTANCE REQUEST\n\n" +
+
+    "Name: " + name + "\n" +
+
+    "Mobile: " + phone + "\n" +
+
+    "Request: " + message;
+
+
+    /*
+       Request सीधे Foundation के
+       WhatsApp number पर भेजी जाएगी।
+    */
+
+    const whatsappURL =
+    "https://wa.me/919670071458?text=" +
+    encodeURIComponent(text);
+
+
+    window.open(
+        whatsappURL,
+        "_blank"
+    );
+
+
+    document.getElementById("name").value="";
+    document.getElementById("userPhone").value="";
+    document.getElementById("message").value="";
+
+}
+
+
+/* =========================================================
+   TOAST MESSAGE
+========================================================= */
+
+function showToast(text){
+
+    const toast =
+    document.getElementById("toast");
+
+    toast.innerText = text;
+
+    toast.classList.add("show");
+
+
+    setTimeout(function(){
+
+        toast.classList.remove("show");
+
+    },3000);
+
+}
+
+
+/* =========================================================
+   CLOSE MOBILE MENU
+========================================================= */
+
+document
+.querySelectorAll("nav a")
+.forEach(function(link){
+
+    link.addEventListener(
+        "click",
+        function(){
+
+            document
+            .getElementById("nav")
+            .classList.remove("active");
+
+        }
+    );
+
+});
+
+</script>
+<script>
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+function toggleMenu(){
+
+    document
+    .getElementById("nav")
+    .classList.toggle("active");
+
+}
+
+
+/* =========================================================
+   DIRECT CALL
+========================================================= */
+
+function callNumber(number){
+
+    window.location.href =
+    "tel:" + number;
+
+}
+
+
+/* =========================================================
+   WHATSAPP
+========================================================= */
+
+function openWhatsApp(number){
+
+    const message =
+    "Namaste Sewa Sagar Foundation, mujhe medical assistance ke sambandh mein jankari chahiye.";
+
+    const url =
+    "https://wa.me/91" +
+    number +
+    "?text=" +
+    encodeURIComponent(message);
+
+    window.open(url,"_blank");
+
+}
+
+
+/* =========================================================
+   REQUEST FORM
+========================================================= */
+
+function sendRequest(){
+
+    const name =
+    document.getElementById("name")
+    .value.trim();
+
+    const phone =
+    document.getElementById("userPhone")
+    .value.trim();
+
+    const message =
+    document.getElementById("message")
+    .value.trim();
+
+
+    if(name === "" ||
+       phone === "" ||
+       message === ""){
+
+        showToast(
+            "कृपया सभी जानकारी भरें।"
+        );
+
+        return;
+    }
+
+
+    const cleanPhone =
+    phone.replace(/\D/g,"");
+
+
+    if(cleanPhone.length < 10){
+
+        showToast(
+            "कृपया सही मोबाइल नंबर डालें।"
+        );
+
+        return;
+    }
+
+
+    const text =
+    "🩺 SEWA SAGAR FOUNDATION MEDICAL ASSISTANCE REQUEST\n\n" +
+
+    "Name: " + name + "\n" +
+
+    "Mobile: " + phone + "\n" +
+
+    "Request: " + message;
+
+
+    /*
+       Request सीधे Foundation के
+       WhatsApp number पर भेजी जाएगी।
+    */
+
+    const whatsappURL =
+    "https://wa.me/919670071458?text=" +
+    encodeURIComponent(text);
+
+
+    window.open(
+        whatsappURL,
+        "_blank"
+    );
+
+
+    document.getElementById("name").value="";
+    document.getElementById("userPhone").value="";
+    document.getElementById("message").value="";
+
+}
+
+
+/* =========================================================
+   TOAST MESSAGE
+========================================================= */
+
+function showToast(text){
+
+    const toast =
+    document.getElementById("toast");
+
+    toast.innerText = text;
+
+    toast.classList.add("show");
+
+
+    setTimeout(function(){
+
+        toast.classList.remove("show");
+
+    },3000);
+
+}
+
+
+/* =========================================================
+   CLOSE MOBILE MENU
+========================================================= */
+
+document
+.querySelectorAll("nav a")
+.forEach(function(link){
+
+    link.addEventListener(
+        "click",
+        function(){
+
+            document
+            .getElementById("nav")
+            .classList.remove("active");
+
+        }
+    );
+
+});
+</script>
+
+⚙️ *JS:*
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+function toggleMenu(){
+
+    document
+    .getElementById("nav")
+    .classList.toggle("active");
+
+}
+
+
+/* =========================================================
+   DIRECT CALL
+========================================================= */
+
+function callNumber(number){
+
+    window.location.href =
+    "tel:" + number;
+
+}
+
+
+/* =========================================================
+   WHATSAPP
+========================================================= */
+
+function openWhatsApp(number){
+
+    const message =
+    "Namaste Sewa Sagar Foundation, mujhe medical assistance ke sambandh mein jankari chahiye.";
+
+    const url =
+    "https://wa.me/91" +
+    number +
+    "?text=" +
+    encodeURIComponent(message);
+
+    window.open(url,"_blank");
+
+}
+
+
+/* =========================================================
+   REQUEST FORM
+========================================================= */
+
+function sendRequest(){
+
+    const name =
+    document.getElementById("name")
+    .value.trim();
+
+    const phone =
+    document.getElementById("userPhone")
+    .value.trim();
+
+    const message =
+    document.getElementById("message")
+    .value.trim();
+
+
+    if(name === "" ||
+       phone === "" ||
+       message === ""){
+
+        showToast(
+            "कृपया सभी जानकारी भरें।"
+        );
+
+        return;
+    }
+
+
+    const cleanPhone =
+    phone.replace(/\D/g,"");
+
+
+    if(cleanPhone.length < 10){
+
+        showToast(
+            "कृपया सही मोबाइल नंबर डालें।"
+        );
+
+        return;
+    }
+
+
+    const text =
+    "🩺 SEWA SAGAR FOUNDATION MEDICAL ASSISTANCE REQUEST\n\n" +
+
+    "Name: " + name + "\n" +
+
+    "Mobile: " + phone + "\n" +
+
+    "Request: " + message;
+
+
+    /*
+       Request सीधे Foundation के
+       WhatsApp number पर भेजी जाएगी।
+    */
+
+    const whatsappURL =
+    "https://wa.me/919670071458?text=" +
+    encodeURIComponent(text);
+
+
+    window.open(
+        whatsappURL,
+        "_blank"
+    );
+
+
+    document.getElementById("name").value="";
+    document.getElementById("userPhone").value="";
+    document.getElementById("message").value="";
+
+}
+
+
+/* =========================================================
+   TOAST MESSAGE
+========================================================= */
+
+function showToast(text){
+
+    const toast =
+    document.getElementById("toast");
+
+    toast.innerText = text;
+
+    toast.classList.add("show");
+
+
+    setTimeout(function(){
+
+        toast.classList.remove("show");
+
+    },3000);
+
+}
+
+
+/* =========================================================
+   CLOSE MOBILE MENU
+========================================================= */
+
+document
+.querySelectorAll("nav a")
+.forEach(function(link){
+
+    link.addEventListener(
+        "click",
+        function(){
+
+            document
+            .getElementById("nav")
+            .classList.remove("active");
+
+        }
+    );
+
+});
+
